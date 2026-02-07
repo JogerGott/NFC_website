@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ data.profile.display_name }} | LinkPage</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Profile Header -->
+        <header class="profile-header">
+            {% if data.profile.profile_picture %}
+                <img src="{{ url_for('static', filename=data.profile.profile_picture) }}" 
+                     alt="{{ data.profile.display_name }}" 
+                     class="profile-picture">
+            {% else %}
+                <div class="profile-picture-placeholder">
+                    {{ data.profile.display_name[0].upper() }}
+                </div>
+            {% endif %}
+            
+            <h1 class="display-name">{{ data.profile.display_name }}</h1>
+            
+            {% if data.profile.bio %}
+                <p class="bio">{{ data.profile.bio }}</p>
+            {% endif %}
+        </header>
+
+        <!-- Social Media Links -->
+        {% if data.social_links %}
+        <div class="social-links">
+            {% for social in data.social_links %}
+                <a href="{{ social.url }}" 
+                   class="social-button" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   aria-label="{{ social.platform }}">
+                    <span class="social-icon">
+                        {% if social.platform.lower() == 'instagram' %}📷
+                        {% elif social.platform.lower() == 'twitter' or social.platform.lower() == 'x' %}🐦
+                        {% elif social.platform.lower() == 'linkedin' %}💼
+                        {% elif social.platform.lower() == 'github' %}💻
+                        {% elif social.platform.lower() == 'youtube' %}📺
+                        {% elif social.platform.lower() == 'facebook' %}👥
+                        {% elif social.platform.lower() == 'tiktok' %}🎵
+                        {% elif social.platform.lower() == 'email' %}✉️
+                        {% else %}🔗
+                        {% endif %}
+                    </span>
+                    <span class="social-name">{{ social.platform }}</span>
+                </a>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Custom Buttons -->
+        {% if data.custom_buttons %}
+        <div class="custom-buttons">
+            {% for button in data.custom_buttons %}
+                <a href="{{ button.url }}" 
+                   class="custom-button" 
+                   target="_blank" 
+                   rel="noopener noreferrer">
+                    {% if button.image_url %}
+                        <img src="{{ url_for('static', filename=button.image_url) }}" 
+                             alt="" 
+                             class="button-icon">
+                    {% endif %}
+                    <span class="button-title">{{ button.title }}</span>
+                    <span class="button-arrow">→</span>
+                </a>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Portfolio Section -->
+        {% if data.portfolio_images %}
+        <section class="portfolio">
+            <h2 class="portfolio-title">Portfolio</h2>
+            <div class="portfolio-grid">
+                {% for image in data.portfolio_images %}
+                    <div class="portfolio-item">
+                        <img src="{{ url_for('static', filename=image.image_url) }}" 
+                             alt="{{ image.caption or 'Portfolio image' }}"
+                             class="portfolio-image">
+                        {% if image.caption %}
+                            <p class="portfolio-caption">{{ image.caption }}</p>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with LinkPage</p>
+        </footer>
+    </div>
+
+    <script>
+        // Simple analytics tracking (optional)
+        document.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                console.log('Clicked:', this.href);
+                // Here you could send analytics data to your backend
+            });
+        });
+    </script>
+</body>
+</html>
