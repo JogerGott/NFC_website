@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SmartProfile Admin Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style type="text/tailwindcss">
+        :root {
+            --primary: #00E5FF;
+            --accent: #2D3E50;
+            --bg-light: #F8FAFC;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .font-display { font-family: 'Outfit', sans-serif; }
+        .preview-phone {
+            width: 320px;
+            height: 640px;
+            border: 12px solid #1a1a1a;
+            border-radius: 40px;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .link-card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .aspect-square {
+            aspect-ratio: 1 / 1;
+        }
+    </style>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#00E5FF",
+                        accent: "#2D3E50",
+                        "dark-slate": "#2D3E50",
+                        "bg-light": "#F8FAFC",
+                    },
+                    fontFamily: {
+                        display: ["Outfit", "sans-serif"],
+                        body: ["Inter", "sans-serif"],
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+<body class="bg-bg-light text-slate-900 min-h-screen transition-colors duration-300">
+<header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+<div class="max-w-[1440px] mx-auto px-8 py-4 flex items-center justify-between">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-accent font-bold">bolt</span>
+</div>
+<span class="font-display font-bold text-xl tracking-tight text-accent">ASCENT</span>
+</div>
+<nav class="hidden md:flex items-center gap-1">
+<a class="flex items-center gap-2 px-4 py-2 rounded-xl text-slate-500 hover:bg-slate-50 transition-all font-medium text-sm" href="#">
+<span class="material-symbols-outlined text-xl">person</span> Profile
+                    </a>
+<a class="flex items-center gap-2 px-4 py-2 rounded-xl bg-primary/10 text-accent font-semibold text-sm" href="#">
+<span class="material-symbols-outlined text-xl text-primary">link</span> Links
+                    </a>
+<a class="flex items-center gap-2 px-4 py-2 rounded-xl text-slate-500 hover:bg-slate-50 transition-all font-medium text-sm" href="#">
+<span class="material-symbols-outlined text-xl">monitoring</span> Analytics
+                    </a>
+<a class="flex items-center gap-2 px-4 py-2 rounded-xl text-slate-500 hover:bg-slate-50 transition-all font-medium text-sm" href="#">
+<span class="material-symbols-outlined text-xl">palette</span> Appearance
+                    </a>
+<a class="flex items-center gap-2 px-4 py-2 rounded-xl text-slate-500 hover:bg-slate-50 transition-all font-medium text-sm" href="#">
+<span class="material-symbols-outlined text-xl">contactless</span> NFC Products
+                    </a>
+<a class="flex items-center gap-2 px-4 py-2 rounded-xl text-slate-500 hover:bg-slate-50 transition-all font-medium text-sm" href="#">
+<span class="material-symbols-outlined text-xl">settings</span> Settings
+                    </a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-3 pr-4 border-r border-slate-100">
+<div class="relative flex-shrink-0">
+<img alt="User" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDy-_xzBYk0YYv1QsbE1nFOza9843OcQBzjZXW0sOh11X6DUw9VXiTs_e6wZxg-R54tGZ5UioPT4ub7EbGYbC-b-fL7oP46GH0wcSJjRmRCUJLr7ZZ3c0veCkYabKuTuFJeH3NfdMAaVehdrTC1ZAxWhkYvu1ZBSj-W03WyZHbLWDqIpvaTAZogZyHkgTyiefHHdxy0s816qEgifu0v9i3W5wkWYa255FFxzNbijUDMCsshP82-x8u2apIlFl0-cCF4WnsykdOw8-pV"/>
+</div>
+<div class="hidden sm:block">
+<p class="text-xs font-bold text-accent">Alex Rivera</p>
+<p class="text-[9px] text-primary font-bold uppercase tracking-wider">Pro Plan</p>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-slate-50" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-symbols-outlined text-xl">dark_mode</span>
+</button>
+</div>
+</div>
+</header>
+<main class="max-w-[1440px] mx-auto p-8 lg:p-12">
+<header class="flex flex-col md:flex-row md:items-center justify-between mb-10 gap-6">
+<div>
+<h1 class="text-3xl font-display font-bold text-accent mb-1">SmartProfile Admin</h1>
+<p class="text-slate-500 text-sm font-medium">Manage your digital identity ecosystem</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-5 py-2.5 rounded-xl border border-slate-200 font-bold text-accent hover:bg-white transition-all flex items-center gap-2 text-sm">
+<span class="material-symbols-outlined text-lg">visibility</span> Preview
+                </button>
+<button class="px-6 py-2.5 rounded-xl bg-primary text-accent font-bold shadow-lg shadow-primary/20 hover:brightness-105 transition-all text-sm">
+                    Publish Changes
+                </button>
+</div>
+</header>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+<div class="bg-dark-slate text-white p-6 rounded-3xl shadow-sm relative overflow-hidden flex flex-col justify-between min-h-[140px]">
+<div class="relative z-10">
+<p class="text-slate-400 text-[10px] font-bold uppercase tracking-widest mb-1">Total Visits</p>
+<h2 class="text-3xl font-display font-bold">12,482</h2>
+</div>
+<div class="flex items-center gap-1 text-green-400 text-xs font-bold bg-white/10 w-fit px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined text-xs">trending_up</span> +14.2%
+                </div>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-7xl text-white/5 pointer-events-none">monitoring</span>
+</div>
+<div class="bg-primary text-accent p-6 rounded-3xl shadow-sm relative overflow-hidden flex flex-col justify-between min-h-[140px]">
+<div class="relative z-10">
+<p class="text-accent/60 text-[10px] font-bold uppercase tracking-widest mb-1">Unique Clicks</p>
+<h2 class="text-3xl font-display font-bold">3,104</h2>
+</div>
+<div class="flex items-center gap-1 text-accent/80 text-xs font-bold bg-accent/10 w-fit px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined text-xs">ads_click</span> CTR 24.8%
+                </div>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-7xl text-accent/5 pointer-events-none">touch_app</span>
+</div>
+<div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm relative overflow-hidden flex flex-col justify-between min-h-[140px]">
+<div class="relative z-10">
+<p class="text-slate-400 text-[10px] font-bold uppercase tracking-widest mb-1">NFC Tap-ins</p>
+<h2 class="text-3xl font-display font-bold text-accent">842</h2>
+</div>
+<div class="flex items-center gap-1 text-primary text-xs font-bold bg-primary/10 w-fit px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined text-xs">sensors</span> Active Device
+                </div>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-7xl text-slate-100 pointer-events-none">nfc</span>
+</div>
+</div>
+<div class="flex flex-col xl:flex-row gap-10">
+<div class="flex-1 space-y-8">
+<section class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
+<div class="flex items-center justify-between mb-8">
+<h3 class="text-xl font-display font-bold text-accent">Profile Identity</h3>
+<span class="px-3 py-1 bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-widest rounded-full">Verified Account</span>
+</div>
+<div class="flex flex-col md:flex-row items-start gap-8">
+<div class="relative group">
+<div class="w-24 h-24 rounded-2xl overflow-hidden ring-4 ring-slate-50 shadow-md">
+<img alt="Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYYdnvbKeigE8H8F7YEjGboxV7FjrNTcVtTLVtdI7C21ztF-JVD7XzqFuwxglIIBkNmXeoG1RlRmc1JYRmg1xgpd-5jaqKwTnSXHAwB_Cgn3L5ywGnUskYF4UjsGYVCz9Nk_wpRAxNnHwbjet37UM5l28HsIrYch4CQ87h0WWMKBn-EJjDM2gsz_hZh-HGNteH1JD3Dk9cm16C_-lqblligY8K58xMBSIMGxNg4Ufwc9TX2KRZpsQhNsA4dOHqag6S7X8cr-5C93U6"/>
+</div>
+<button class="absolute -bottom-2 -right-2 bg-accent text-white shadow-lg rounded-xl p-2 hover:bg-primary hover:text-accent transition-colors">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+</div>
+<div class="flex-1 w-full space-y-4">
+<div>
+<label class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5 block">Display Name</label>
+<input class="w-full bg-slate-50 border-none focus:ring-2 focus:ring-primary rounded-xl py-3 px-4 text-sm font-medium transition-all" type="text" value="Alex Rivera"/>
+</div>
+<div>
+<label class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5 block">Professional Bio</label>
+<textarea class="w-full bg-slate-50 border-none focus:ring-2 focus:ring-primary rounded-xl py-3 px-4 text-sm font-medium transition-all resize-none" rows="3">Digital Product Designer &amp; Tech Consultant. Specializing in bridging human needs and technical possibilities.</textarea>
+</div>
+</div>
+</div>
+</section>
+<section class="space-y-4">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-xl font-display font-bold text-accent">Manage Links</h3>
+<button class="text-primary hover:text-primary/80 font-bold text-sm flex items-center gap-1.5 transition-all">
+<span class="material-symbols-outlined text-xl">add_circle</span> Add New Link
+                        </button>
+</div>
+<div class="space-y-3">
+<div class="link-card-hover group bg-white p-4 rounded-2xl border border-slate-100 flex items-center gap-4 transition-all duration-300 shadow-sm hover:shadow-md">
+<div class="cursor-grab text-slate-300 hover:text-primary px-1">
+<span class="material-symbols-outlined">drag_indicator</span>
+</div>
+<div class="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-2xl">work</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-display font-bold text-accent truncate">Portfolio Website</h4>
+<p class="text-xs text-slate-400 font-medium truncate">alexrivera.design</p>
+</div>
+<div class="flex items-center gap-3">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+<button class="text-slate-300 hover:text-red-500 transition-colors p-1">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</div>
+<div class="link-card-hover group bg-white p-4 rounded-2xl border border-slate-100 flex items-center gap-4 transition-all duration-300 shadow-sm hover:shadow-md">
+<div class="cursor-grab text-slate-300 hover:text-primary px-1">
+<span class="material-symbols-outlined">drag_indicator</span>
+</div>
+<div class="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
+<span class="material-symbols-outlined text-2xl">business_center</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-display font-bold text-accent truncate">LinkedIn Profile</h4>
+<p class="text-xs text-slate-400 font-medium truncate">linkedin.com/in/alexrivera</p>
+</div>
+<div class="flex items-center gap-3">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+<button class="text-slate-300 hover:text-red-500 transition-colors p-1">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<section class="space-y-4">
+<div class="flex items-center justify-between mb-2">
+<h3 class="text-xl font-display font-bold text-accent">Portfolio Gallery</h3>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">3 / 12 Slots used</span>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+<div class="group relative aspect-square rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+<img alt="Gallery 1" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDA8-BEvYP_9BTN5HFc9EVjZPwQCetFghhMuWUW_own2pxnkDMb4O4RwsoXl5C-vr_YJXEoLM0p8LCQZnsYAfQ-r9npyUlE7lNZLc87pWDQP1BF37t9OA1AOnJcScYX923qhmH4I9Z6ri0hnkojZ7jsRJCX3DIskVNENKsrMmZvNKhCqvdE7WYN6djzutKN2-exYcCrpx7svFxmnHdpVn3v2lLssGFerlVpLLLdT-oZVu5Bgcs7YpvI1ku3TscKoO5F16iVWaiSAqWc"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<button class="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md text-white hover:bg-red-500 transition-colors">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</div>
+</div>
+<div class="group relative aspect-square rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+<img alt="Gallery 2" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeW7mGZePAJ6wIDcatOkAWQ-mMIn7uw5Hga05F7WsXbwtvX7pxuz5Ad8rQd5JtEo8fBVqycG1YeCkqTZKKQ4knsuyCzbxGlgKGCxAeAbwLvvBM0DnMEvMU7YfK4xQunLA3j0sIyD36KeFlrwzyGqioslGnMgXhk_Bc2-6Zqs1DjJO8NBkFwy56M2GzCuq9ewffnGLDQYKQtE0D4xuohRnxaw2Xu8ldq8Q3v8MIXnJNDRaX9BdAgDIlcOwrT3gyHatA1ZJLJ6De5DVY"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<button class="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md text-white hover:bg-red-500 transition-colors">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</div>
+</div>
+<div class="group relative aspect-square rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+<img alt="Gallery 3" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDj4Rzhwa6wKL5DW65pFLpFmQ0VTamLaiX0SHbLLltvZVMJh8BXEbMjYqOio_iegF02V2z8DYZWQrYvd8KY8_LKSekNErDJcpYRTCbrAsvj5aaxBhKL4szxFr-SW_cFcByMB1SXbQc1oLZHqVn5XKcYzMMpC2Ar8Y79GXqTy6W-LaDK3pZfHFj-issywT6Xig_6SG3xMBcn-JxdTbeOOQw01JbdrBVk_qmhatEck6S1ld4_CWrbq6w_WOzowbrqPBVLR2Jz_vXx0f8a"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<button class="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md text-white hover:bg-red-500 transition-colors">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</div>
+</div>
+<button class="aspect-square rounded-2xl border-2 border-dashed border-slate-200 flex flex-col items-center justify-center gap-2 hover:bg-slate-50 hover:border-primary transition-all group">
+<span class="material-symbols-outlined text-2xl text-slate-300 group-hover:text-primary">add_photo_alternate</span>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Add Image</span>
+</button>
+</div>
+</section>
+<section class="bg-[#1a202c] p-8 rounded-3xl shadow-xl overflow-hidden relative">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full -mr-32 -mt-32 blur-3xl"></div>
+<div class="relative z-10">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h3 class="text-xl font-display font-bold text-white mb-1">Connected Products</h3>
+<p class="text-slate-400 text-xs">Manage your active NFC hardware devices</p>
+</div>
+<span class="px-3 py-1 bg-primary text-accent text-[10px] font-bold uppercase tracking-widest rounded-full">1 Active</span>
+</div>
+<div class="bg-white/5 border border-white/10 rounded-2xl p-5 flex flex-col md:flex-row items-center gap-6">
+<div class="w-16 h-16 bg-gradient-to-br from-slate-700 to-slate-800 rounded-2xl flex items-center justify-center shrink-0 shadow-lg">
+<span class="material-symbols-outlined text-3xl text-primary">contactless</span>
+</div>
+<div class="flex-1 text-center md:text-left">
+<h4 class="text-white font-display font-bold text-lg mb-1">NFC Bracelet #1</h4>
+<div class="flex flex-wrap justify-center md:justify-start gap-4">
+<div class="text-[10px] text-slate-400">
+<p class="uppercase font-bold tracking-widest mb-0.5">Device UID</p>
+<p class="font-mono text-white/80">04:F2:A3:89:C2:55</p>
+</div>
+<div class="text-[10px] text-slate-400 border-l border-white/10 pl-4">
+<p class="uppercase font-bold tracking-widest mb-0.5">Total Scans</p>
+<p class="text-white/80">1,248 Taps</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end gap-3">
+<div class="flex items-center gap-2 px-3 py-1.5 bg-green-500/10 text-green-400 rounded-full">
+<span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Active</span>
+</div>
+<button class="text-[10px] font-bold uppercase tracking-widest text-slate-500 hover:text-white transition-colors">
+                                    Manage Device
+                                </button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div class="hidden xl:flex flex-col items-center flex-shrink-0 sticky top-32 h-fit bg-slate-100 p-10 rounded-[3rem] border border-white">
+<div class="flex items-center gap-2 mb-8 bg-white px-4 py-1.5 rounded-full shadow-sm">
+<span class="w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>
+<span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Live Preview</span>
+</div>
+<div class="preview-phone bg-white overflow-hidden flex flex-col items-center">
+<div class="w-full px-6 py-2 flex justify-between items-center text-[10px] font-bold text-slate-400">
+<span>9:41</span>
+<div class="flex gap-1">
+<span class="material-symbols-outlined text-[10px]">signal_cellular_4_bar</span>
+<span class="material-symbols-outlined text-[10px]">battery_full</span>
+</div>
+</div>
+<div class="flex-1 w-full overflow-y-auto px-6 pt-8 pb-10 flex flex-col items-center custom-scrollbar">
+<div class="w-24 h-24 rounded-full border-4 border-primary/10 p-1 mb-5">
+<img alt="Profile Preview" class="w-full h-full rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD71XakaUkP7ACDUptF9JmKovmVrCkXVyxFzrhkvZB29M6ra3PqjeDE5d-zG5Nh1v8WVWXB8zj5qsLpF5wVSkqRH6xJ2e-9Ifd9FpO8MHGNhVw_wYWoOfaNriPdWeAOLm9Sz36uBND32SFKkkMjt2ILLdyM3o2BisA7TxRNPUOLNXLaosaCDo7UW99zy31wXXtuHNt4T3Uk6iAxM149_uxTrXzpVTOWugwqDMnSSythC0mBHvpDG6fz50m1ffE2WCn2CdhDpAxyDPqW"/>
+</div>
+<h3 class="font-display font-bold text-xl mb-1 text-accent">Alex Rivera</h3>
+<p class="text-center text-[11px] text-slate-500 mb-8 leading-relaxed">Digital Product Designer &amp; Tech Consultant.</p>
+<div class="w-full space-y-3">
+<div class="w-full py-3 px-4 bg-primary text-accent rounded-xl text-center font-bold text-[11px] shadow-md shadow-primary/10">
+                                Portfolio Website
+                            </div>
+<div class="w-full py-3 px-4 border border-primary/30 text-accent rounded-xl text-center font-bold text-[11px]">
+                                LinkedIn Profile
+                            </div>
+</div>
+<div class="mt-8 flex items-center gap-4 text-slate-400">
+<span class="material-symbols-outlined text-lg">public</span>
+<span class="material-symbols-outlined text-lg">alternate_email</span>
+<span class="material-symbols-outlined text-lg">share</span>
+</div>
+<div class="mt-auto pt-8 flex items-center gap-1.5 opacity-40">
+<div class="w-5 h-5 bg-accent rounded flex items-center justify-center text-[8px] text-white font-bold">A</div>
+<span class="text-[8px] font-bold text-slate-500 uppercase tracking-widest">ASCENT</span>
+</div>
+</div>
+<div class="absolute bottom-1 w-20 h-1 bg-slate-200 rounded-full"></div>
+</div>
+<div class="mt-6 flex gap-2">
+<button class="w-9 h-9 rounded-xl bg-white shadow-md flex items-center justify-center text-primary"><span class="material-symbols-outlined text-lg">smartphone</span></button>
+<button class="w-9 h-9 rounded-xl bg-slate-200/50 flex items-center justify-center text-slate-400"><span class="material-symbols-outlined text-lg">desktop_windows</span></button>
+</div>
+</div>
+</div>
+</main>
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-accent text-white shadow-2xl rounded-2xl flex items-center justify-center z-50 hover:scale-105 active:scale-95 transition-all group" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-symbols-outlined text-2xl">dark_mode</span>
+</button>
+
+</body></html>

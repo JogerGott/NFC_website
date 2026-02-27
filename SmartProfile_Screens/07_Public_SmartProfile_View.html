@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Alex Rivers | ASCENT SmartProfile</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#06B6D4",
+                        "background-light": "#F8FAFC",
+                        "background-dark": "#0F172A",
+                    },
+                    fontFamily: {
+                        display: ["Outfit", "sans-serif"],
+                        sans: ["Outfit", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "12px",
+                    },
+                },
+            },
+        };
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .dark .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .soft-gradient {
+            background: radial-gradient(circle at top right, #e0f2fe 0%, #f8fafc 50%);
+        }
+        .dark .soft-gradient {
+            background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 50%);
+        }
+        .link-shadow {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .carousel-container {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-900 dark:text-slate-100 soft-gradient min-h-screen">
+<div class="fixed top-6 right-6 z-50 flex items-center space-x-3">
+<div class="relative group">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-white dark:bg-slate-800 shadow-md border border-slate-200 dark:border-slate-700 transition-all hover:bg-slate-50 dark:hover:bg-slate-700">
+<span class="text-xs font-bold text-slate-600 dark:text-slate-300">EN</span>
+</button>
+<div class="absolute right-0 mt-2 w-32 py-2 bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-slate-100 dark:border-slate-700 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+<button class="w-full text-left px-4 py-1.5 text-xs hover:bg-slate-50 dark:hover:bg-slate-700">English</button>
+<button class="w-full text-left px-4 py-1.5 text-xs hover:bg-slate-50 dark:hover:bg-slate-700">Español</button>
+<button class="w-full text-left px-4 py-1.5 text-xs hover:bg-slate-50 dark:hover:bg-slate-700">Deutsch</button>
+</div>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-white dark:bg-slate-800 shadow-md border border-slate-200 dark:border-slate-700 transition-all hover:scale-105" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-icons-outlined text-[20px] block dark:hidden">dark_mode</span>
+<span class="material-icons-outlined text-[20px] hidden dark:block text-yellow-400">light_mode</span>
+</button>
+</div>
+<main class="max-w-xl mx-auto px-6 pt-16 pb-12 flex flex-col items-center">
+<section class="text-center mb-10 w-full">
+<div class="relative inline-block mb-6">
+<div class="w-[120px] h-[120px] rounded-full p-1 ring-1 ring-primary/40 dark:ring-primary/60 overflow-hidden">
+<img alt="Alex Rivers Profile" class="w-full h-full object-cover rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDChaZWdyuHR4as_NEJy6ETxyCfF3-csDI2dA1admDU2DnV44d480DxpGdD0bCj0JqkxEeNmLiBCV6htSsGT272lBOTXfkkJxQkjJgQSQQHjBvPczi2hcM49GI1ZxBG8XibYf7bmgjSaws5vbgwo6Iau5iuGAbS_wKTd0RDT7gCZaHUQP8OHJmb6luBzSt7Gby6mcSt3cy8333ImPwEnOkaxkLQOnGcuJklf9EeEKFIEQ1XjWiEJXFRzFiwcT2y99l7xqQsQ6P5h4E"/>
+</div>
+<div class="absolute bottom-1 right-1 bg-primary w-6 h-6 rounded-full border-4 border-background-light dark:border-background-dark shadow-sm"></div>
+</div>
+<h1 class="text-3xl font-bold tracking-tight mb-2">Alex Rivers</h1>
+<p class="text-slate-500 dark:text-slate-400 max-w-sm mx-auto leading-relaxed text-sm">
+                Digital Product Designer specializing in minimalist interfaces and intelligent design systems.
+            </p>
+</section>
+<section class="w-full space-y-4 mb-10">
+<a class="group relative flex items-center justify-center w-full py-4 px-6 bg-primary text-white font-semibold rounded-full link-shadow transition-transform hover:-translate-y-1 active:scale-[0.98]" href="#">
+<span class="material-icons-outlined absolute left-6 text-xl opacity-80">language</span>
+                Portfolio Website
+                <span class="material-icons-outlined absolute right-6 text-xl opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</a>
+<a class="group relative flex items-center justify-center w-full py-4 px-6 bg-white dark:bg-slate-800 border border-slate-200/50 dark:border-slate-700/50 text-slate-700 dark:text-slate-200 font-medium rounded-full link-shadow transition-all hover:-translate-y-1 hover:border-primary/50 active:scale-[0.98]" href="#">
+<span class="material-icons-outlined absolute left-6 text-xl text-slate-400 group-hover:text-primary transition-colors">link</span>
+                LinkedIn Profile
+            </a>
+<a class="group relative flex items-center justify-center w-full py-4 px-6 bg-white dark:bg-slate-800 border border-slate-200/50 dark:border-slate-700/50 text-slate-700 dark:text-slate-200 font-medium rounded-full link-shadow transition-all hover:-translate-y-1 hover:border-primary/50 active:scale-[0.98]" href="#">
+<span class="material-icons-outlined absolute left-6 text-xl text-slate-400 group-hover:text-primary transition-colors">code</span>
+                GitHub Repositories
+            </a>
+<a class="group relative flex items-center justify-center w-full py-4 px-6 bg-white dark:bg-slate-800 border border-slate-200/50 dark:border-slate-700/50 text-slate-700 dark:text-slate-200 font-medium rounded-full link-shadow transition-all hover:-translate-y-1 hover:border-primary/50 active:scale-[0.98]" href="#">
+<span class="material-icons-outlined absolute left-6 text-xl text-slate-400 group-hover:text-primary transition-colors">mail_outline</span>
+                Contact Me
+            </a>
+</section>
+<section class="flex justify-center space-x-4 mb-12">
+<a class="w-12 h-12 flex items-center justify-center rounded-2xl bg-white dark:bg-slate-800 shadow-sm border border-slate-100 dark:border-slate-700 hover:border-primary transition-all hover:-translate-y-1" href="#">
+<svg class="w-6 h-6 fill-current text-slate-600 dark:text-slate-400" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.791-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.209-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+</a>
+<a class="w-12 h-12 flex items-center justify-center rounded-2xl bg-white dark:bg-slate-800 shadow-sm border border-slate-100 dark:border-slate-700 hover:border-primary transition-all hover:-translate-y-1" href="#">
+<svg class="w-6 h-6 fill-current text-slate-600 dark:text-slate-400" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg>
+</a>
+<a class="w-12 h-12 flex items-center justify-center rounded-2xl bg-white dark:bg-slate-800 shadow-sm border border-slate-100 dark:border-slate-700 hover:border-primary transition-all hover:-translate-y-1" href="#">
+<svg class="w-6 h-6 fill-current text-slate-600 dark:text-slate-400" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path></svg>
+</a>
+</section>
+<section class="w-full mb-12">
+<div class="flex items-center justify-between mb-6 px-1">
+<h2 class="text-lg font-semibold tracking-tight">Recent Work</h2>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Portfolio Carousel</span>
+</div>
+<div class="relative group">
+<button class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-10 w-10 h-10 bg-white dark:bg-slate-800 rounded-full shadow-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity" onclick="document.getElementById('carousel').scrollBy({left: -320, behavior: 'smooth'})">
+<span class="material-icons-outlined text-slate-600 dark:text-slate-300">chevron_left</span>
+</button>
+<button class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-10 w-10 h-10 bg-white dark:bg-slate-800 rounded-full shadow-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity" onclick="document.getElementById('carousel').scrollBy({left: 320, behavior: 'smooth'})">
+<span class="material-icons-outlined text-slate-600 dark:text-slate-300">chevron_right</span>
+</button>
+<div class="flex overflow-x-auto snap-x snap-mandatory space-x-4 no-scrollbar pb-4 -mx-1 px-1 carousel-container" id="carousel">
+<div class="snap-center shrink-0 w-[80%] aspect-square rounded-2xl overflow-hidden shadow-md border border-slate-100 dark:border-slate-800 relative group/card">
+<img alt="Design Project 1" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCq00M15XK8Fpms2ujUzoe5rLKg6iSeSxM5bDhR4bs8UOlvEVnj9GaN7Q7RP_ZY5-l_iadajzxmCQvl8hAxBtkaJQlQH5Uys7o7KvCXYHnudDqwwpKoNtTJTB0y_o5MEA47CwiSbyhXexSwNnbqXaGpTsd26X8Q0eXsJlLx036PaXaUV653L12xQMat8RRYBVhPDwIFTK-cQTFKeG34E7fWp9_excPZceDrBPQZuNueY40AQtfRYv2CFNoHuTDBo8lNTpPQjl547Eo"/>
+<div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 to-transparent">
+<p class="text-white text-xs font-medium">Minimal Interior Design</p>
+</div>
+</div>
+<div class="snap-center shrink-0 w-[80%] aspect-square rounded-2xl overflow-hidden shadow-md border border-slate-100 dark:border-slate-800 relative group/card">
+<img alt="Architecture Study Concept" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxTJ6W_4ZuH29y-kYJv1JC_QROJKrLIyiQCz7u7ZsuVvCLMs-bEgfb8L5_khIPjOKNsfov4L1GJfdkZQMDCjCgwTBzerwufoub0dhWDlmksXQnGU_-NK9jVchmGTQPqIDN-2k2gPhclFHdlzUQrmSSkqbjzQs6XXwOggSh3u-mUaUQE45Dy-4b598dtSp-K88OUaXLoHOFH9JlMrAU0OX9H4U4Pzs9NrfvmEJHV2A1EzR2qYoDDrpsRoG1SY3jKR-i3VLRwQMRWL8"/>
+<div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 to-transparent">
+<p class="text-white text-xs font-medium">Architecture Study Concept</p>
+</div>
+</div>
+<div class="snap-center shrink-0 w-[80%] aspect-square rounded-2xl overflow-hidden shadow-md border border-slate-100 dark:border-slate-800 relative group/card">
+<img alt="Design Project 2" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTDTLRhDqU-q47QfPEDVqjpgyj6E60_fYhwU_fv5rugA2eSphKEd3hLgJ47Tjp7d-nkRGk8oDTm1cFIYAaNrvr4aMOB1Z3ikEaOh7jBAzT590_cYakqofNMmGwlkQEgL0AZTenqcYMYQMnlIu8HS1psmpqxxmcyE9v2Y-0FMorPAUZAxvmxfQKRfnp2-yFb3HrLtKaiLDL7ITgWS5Jbkd9u1HAoCzj5X6c81vr_u2JljejzlWYgdgUK8M6eThQT8ncIl2ltW-Q210"/>
+<div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 to-transparent">
+<p class="text-white text-xs font-medium">Sustainable Living Concept</p>
+</div>
+</div>
+<div class="snap-center shrink-0 w-[80%] aspect-square rounded-2xl overflow-hidden shadow-md border border-slate-100 dark:border-slate-800 relative bg-slate-100 dark:bg-slate-900 group/card">
+<img alt="Design Project 3" class="w-full h-full object-cover opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDv5TMDruWVo7MywmP5jCZULmqcrVE73_vaRv0slOZqgAAjrCfI7ku2LV_V98hdNB2V0ZcxAp2ZP1UNOdMNYMoTk5mSAxpvkHQhhviOG5aoRWOMiAuHdNmmkky9ZEpLtt0oyPOIrS_7nEHvqxuD2Fdzy1owyTvVt3VtlDM89299_2K2b_tCdr4pPnUNoc_s0FZ2RK_6mlHjH-9IiEm8sOS46jvncM0nefAOCtH2rRtiOWc_qvNS-J0OUAjz-qvDCocX8qhn56mbBpw"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-12 h-12 rounded-full bg-white/30 backdrop-blur-md flex items-center justify-center">
+<span class="material-icons-outlined text-white text-3xl">play_arrow</span>
+</div>
+</div>
+<div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 to-transparent">
+<p class="text-white text-xs font-medium">Motion Showcase</p>
+</div>
+</div>
+</div>
+<div class="flex justify-center mt-2 space-x-1.5">
+<div class="w-1.5 h-1.5 rounded-full bg-primary"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-700"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-700"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-700"></div>
+</div>
+</div>
+</section>
+<section class="flex space-x-8 mb-16">
+<a class="text-slate-400 hover:text-primary transition-colors" href="#">
+<svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.791-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.209-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+</a>
+<a class="text-slate-400 hover:text-primary transition-colors" href="#">
+<svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.84 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"></path></svg>
+</a>
+<a class="text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-icons-outlined text-[24px]">mail</span>
+</a>
+</section>
+<footer class="flex flex-col items-center">
+<div class="flex items-center space-x-2 bg-white/50 dark:bg-slate-800/50 py-2 px-4 rounded-full border border-slate-200/50 dark:border-slate-800 backdrop-blur-sm">
+<svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 24 24">
+<path d="M12 2L4 7l8 5 8-5-8-5zM4 12l8 5 8-5M4 17l8 5 8-5"></path>
+</svg>
+<span class="text-[10px] font-bold tracking-wider text-slate-500 dark:text-slate-400">POWERED BY ASCENT</span>
+</div>
+<p class="mt-4 text-[9px] text-slate-400 dark:text-slate-600 uppercase tracking-[0.2em]">© 2024 smartprofile.link/@alexrivers</p>
+</footer>
+</main>
+<div class="fixed bottom-6 left-6 hidden lg:block">
+<div class="p-3 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-700 transition-all hover:scale-105 group cursor-help">
+<div class="w-16 h-16 bg-slate-50 dark:bg-slate-700 rounded-lg flex items-center justify-center">
+<span class="material-icons-outlined text-slate-300 dark:text-slate-500">qr_code_2</span>
+</div>
+<div class="absolute left-full ml-4 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap bg-slate-900 text-white text-[10px] py-1 px-3 rounded shadow-lg uppercase tracking-tighter">
+                Scan to view on mobile
+            </div>
+</div>
+</div>
+
+</body></html>

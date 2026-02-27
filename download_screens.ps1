@@ -1,0 +1,28 @@
+$dir = "c:\ASCENT\Current Proyects\NFC (Value convertions Merchandise)\NFCwebsite\SmartProfile_Screens"
+New-Item -ItemType Directory -Force -Path $dir | Out-Null
+
+Write-Host "Downloading Screen 1..."
+curl.exe -L -o "$dir\01_ASCENT_Profile_Identity_Management.png" "https://lh3.googleusercontent.com/aida/AOfcidXtM03f46IPpUuNCVGnlCSUOWxlHpGMQArrilaOmTQaMx-PWw1vExOE_ddOviaVj-hHjd2-d9Ds3cRqL2FByTkBylav8V7iK9c27cZCOzG1Hyle7fTxtrPwi-f4zbmcg9yTZigbayQAeYMLpPNoIdDc1Z3ED1pNyGy2o2u8jJ2XQooopl4GfSRf7FvO6_qn0_YFlW25Hjtn0VwwlJKOEmldeMDOihazXJ7EQxq1S3CuqgCqGJiw3CLJ_Cfl"
+curl.exe -L -o "$dir\01_ASCENT_Profile_Identity_Management.html" "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzI5MzRmYWNhZDc2MzRkMmZiMTUzNjBhYWY1MThlOTM1EgsSBxC42de_hR0YAZIBJAoKcHJvamVjdF9pZBIWQhQxNjIxNDM5NTcyODgyNTE1MjI4Mw&filename=&opi=89354086"
+
+Write-Host "Downloading Screen 2..."
+curl.exe -L -o "$dir\02_SmartProfile_Account_Settings_Page.png" "https://lh3.googleusercontent.com/aida/AOfcidUSm9a-MGybS_WVEIaXMGba9siA8zc6eWyLBrXZw4ykiCYKw2pwq09B6Dvuu-22kWhWcgWS4lTqaRMpjhqtrxsEXb2gDirptexkyTckAaNQwoMc68GyKDdY9kAQLyUhHM-Yp5hvUdnIr-aajidUEibemsfanB3lO6RflWIN83PB6J2zuahDvtWPkLV3HzaSlZojUtcbiTMic7WndoshIUrmx0CyXyNSkyvPK5EBrwq4GE3QpU6mNYZHBaCH"
+curl.exe -L -o "$dir\02_SmartProfile_Account_Settings_Page.html" "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzJhNjhhYzFlNWRjNzRkNWY5NzZkMTM5NjM1MjNjNmZiEgsSBxC42de_hR0YAZIBJAoKcHJvamVjdF9pZBIWQhQxNjIxNDM5NTcyODgyNTE1MjI4Mw&filename=&opi=89354086"
+
+Write-Host "Downloading Screen 3..."
+curl.exe -L -o "$dir\03_SmartProfile_Admin_Dashboard.png" "https://lh3.googleusercontent.com/aida/AOfcidW01CuanCQ7H5qlu0nk36nuK4br7j_E9AXE-QOCh5zxPab35lXM5uCCmVHsG4JFnhiynXSVurmKOcexMXsbFtt5s6dVq3cdAQYJtOBDItzQ0METiCpiqzk3Wf5uC3SqIdPVxS8L3Lq-qG5EGzx40wqYI6g_zcnTXrZwOhdLIGbwQsqtwCTvVwzVUGuXUemTMfDf4DQgVysfdsncv0JtPetZKu-Hq9eSBEmcyG_HS03gpWLT07td3nAWy6g1"
+curl.exe -L -o "$dir\03_SmartProfile_Admin_Dashboard.html" "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzdjZTEwN2MwZGE0MTQ4ZDM4N2MzNDZhZTQ1YjMyZTIyEgsSBxC42de_hR0YAZIBJAoKcHJvamVjdF9pZBIWQhQxNjIxNDM5NTcyODgyNTE1MjI4Mw&filename=&opi=89354086"
+
+Write-Host "Downloading Screen 4..."
+curl.exe -L -o "$dir\04_ASCENT_NFC_Product_Inventory.png" "https://lh3.googleusercontent.com/aida/AOfcidWV7iG0R8VMHXfxBkoYGlSmnaBDFosDcb_9nR1Nh3rNggbhgZ_KLc_zJVYLlAYNDAueOCW1RHbF-grxUeGI_a5X1OwGTbql7v-C4hiqlSjXdfVmX2x7jzVOPW-s0HWQotJctzOg7O6GKz45qaySR5lxGdPKujGHkceFF3Spr9a37B2q_a7zCIZjTm0zLY28D4hwmjXcBYsD2BCwhQVcSxCuYKCiTGi85Y9OL3GsO8NGV9MFGt45VZS4T1c"
+curl.exe -L -o "$dir\04_ASCENT_NFC_Product_Inventory.html" "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzAzMzM2ZGI2OTQ4NjRhYmE4OWNiYjhiMjIxOTQxNzU2EgsSBxC42de_hR0YAZIBJAoKcHJvamVjdF9pZBIWQhQxNjIxNDM5NTcyODgyNTE1MjI4Mw&filename=&opi=89354086"
+
+Write-Host "Downloading Screen 5..."
+curl.exe -L -o "$dir\05_SmartProfile_Pro_Analytics_Dashboard.png" "https://lh3.googleusercontent.com/aida/AOfcidXPde32sPKwVpoEDdArfkUPC-9XPmETMyV5nLYzlFHdgTK8yOpDob02GhgU2x3WbDr0YqwKS21cHBwJzpaFl-AHhEn7viLzOQCwJQlVKMScRuqbuXJtqyJkxkrx8D66Cssa29sc3CFtAcxGzvqYgK4ev9FQ4_5Ogy-O6D-hoNQCalHhBYKBnt9RJCklOBi4FkXkAYkR0BjlcCwlvy6BAgHUijt3Ia2P7luOlnt2_c09NpeqyaTgP9j0-Vba"
+curl.exe -L -o "$dir\05_SmartProfile_Pro_Analytics_Dashboard.html" "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzBlNjM4NDFkMDhmMzRkMWQ4ZDY1MTFmYzM2OWJlNzg5EgsSBxC42de_hR0YAZIBJAoKcHJvamVjdF9pZBIWQhQxNjIxNDM5NTcyODgyNTE1MjI4Mw&filename=&opi=89354086"
+
+Write-Host "Downloading Screen 6..."
+curl.exe -L -o "$dir\06_SmartProfile_Account_Settings_Page_v2.png" "https://lh3.googleusercontent.com/aida/AOfcidW8DXk5tr_7Nx8eWJJpI-hf7lu06BRqY-QXWbKezYoRFh0oGg2O5ayWHg1vQ6-e1G51yKkT6Kb6zhzQH9v3Yr_toMyTvj4xoay1FfEmVeSjifVILm09c6DG_OW3iKs71m_ncOEBHbI3cO9NLy1pDSPBKSCV7jsgxSdcR3rUwZIIuKhxM81GKfvw-zLiS273Jkl35DYF8YsicTgrWM-UMCOqbhquqSvfDZimlTabIkiWjE6vhm0L44_6jT4"
+curl.exe -L -o "$dir\06_SmartProfile_Account_Settings_Page_v2.html" "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sX2NjMTZjMmI5ZDkxODRiMDlhZTFiZDUyNWViMjNhMDBhEgsSBxC42de_hR0YAZIBJAoKcHJvamVjdF9pZBIWQhQxNjIxNDM5NTcyODgyNTE1MjI4Mw&filename=&opi=89354086"
+
+Write-Host "Download Complete."

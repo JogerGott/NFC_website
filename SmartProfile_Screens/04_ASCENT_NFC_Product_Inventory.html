@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ASCENT NFC Product Inventory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Outfit:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00E5FF",
+                        "accent": "#2D3E50",
+                        "slate-bg": "#F8FAFC",
+                    },
+                    fontFamily: {
+                        "sans": ["Inter", "sans-serif"],
+                        "display": ["Outfit", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "3xl": "1.5rem",
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer components {
+            .nav-link {
+                @apply flex items-center gap-2 px-1 py-5 text-sm font-medium transition-all duration-200 border-b-2 border-transparent hover:text-accent;
+            }
+            .nav-link-active {
+                @apply text-accent border-primary;
+            }
+            .stat-card {
+                @apply bg-white p-6 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow;
+            }
+            .product-card {
+                @apply bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-lg transition-all duration-300;
+            }
+        }
+        .primary-glow:hover {
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-slate-bg font-sans text-slate-900 min-h-screen">
+<header class="sticky top-0 z-50 w-full bg-white border-b border-slate-100 shadow-sm">
+<div class="max-w-[1440px] mx-auto px-6 flex items-center justify-between h-20">
+<div class="flex items-center gap-12">
+<div class="flex items-center gap-2">
+<div class="bg-accent p-1.5 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-xl leading-none">bolt</span>
+</div>
+<span class="font-display font-extrabold text-xl tracking-tight text-accent">ASCENT</span>
+</div>
+<nav class="hidden lg:flex items-center gap-8 h-20">
+<a class="nav-link text-slate-400" href="#">Profile</a>
+<a class="nav-link text-slate-400" href="#">Links</a>
+<a class="nav-link text-slate-400" href="#">Analytics</a>
+<a class="nav-link text-slate-400" href="#">Appearance</a>
+<a class="nav-link nav-link-active" href="#">NFC Products</a>
+<a class="nav-link text-slate-400" href="#">Settings</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-400 hover:text-accent transition-colors flex items-center justify-center" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-symbols-outlined text-[22px]">dark_mode</span>
+</button>
+<button class="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-slate-50 transition-colors text-[10px] font-bold">
+                        EN
+                    </button>
+</div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-xs font-bold text-accent">Alex Rivera</p>
+<p class="text-[10px] text-slate-400 font-medium">Global Admin</p>
+</div>
+<img alt="Profile" class="size-9 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_70xBmd9kgpkdsK9KC803OoqOq28fpG1V4lEj2gCTUd4JDDQIAIL4Cvaz5TWGW4HE8Q8rgnq1UJKAtLT46uesXrrsT1QBvQrvgMpx37f6lLPw4IEcpfr4fv1beNayH5GOg05I9K2kxfVtbiAWCZopGvpjf1dAAFG3Qs0UwyRVHUAej7iPr80juDiJYFjY3hQi7BxuIsdGI3zGDoirH5GdlaT_kwKo_o8VnF66ymrFVi2IeDCJcnWRf7fuEdxcX5DzUMMvYbbgbMGO"/>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-[1440px] mx-auto px-6 py-10">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-10">
+<div>
+<h1 class="text-4xl font-display font-bold text-accent tracking-tight">Intelligent Merchandise</h1>
+<p class="text-slate-500 mt-2">Manage and monitor your physical <span class="text-accent font-semibold underline decoration-primary/40">NFC-enabled</span> smart hardware ecosystem.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-lg">filter_list</span>
+                    Filters
+                </button>
+<button class="flex items-center gap-2 px-6 py-2.5 bg-primary text-accent rounded-xl font-bold text-sm primary-glow transition-all">
+<span class="material-symbols-outlined text-lg">add_circle</span>
+                    Register New Device
+                </button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+<div class="stat-card">
+<div class="flex items-center justify-between mb-8">
+<div class="p-2 bg-slate-50 rounded-lg text-accent">
+<span class="material-symbols-outlined text-xl">wallet</span>
+</div>
+<span class="text-emerald-500 text-xs font-bold bg-emerald-50 px-2 py-1 rounded-lg">+5.2%</span>
+</div>
+<p class="text-slate-400 text-[11px] font-bold uppercase tracking-wider mb-1">Total Devices</p>
+<h3 class="text-3xl font-display font-bold text-accent">1,240</h3>
+<div class="mt-6 h-1 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[85%]"></div>
+</div>
+</div>
+<div class="stat-card">
+<div class="flex items-center justify-between mb-8">
+<div class="p-2 bg-slate-50 rounded-lg text-accent">
+<span class="material-symbols-outlined text-xl">sensors</span>
+</div>
+<span class="text-emerald-500 text-xs font-bold bg-emerald-50 px-2 py-1 rounded-lg">+12.4%</span>
+</div>
+<p class="text-slate-400 text-[11px] font-bold uppercase tracking-wider mb-1">Active Scans (Last 24h)</p>
+<h3 class="text-3xl font-display font-bold text-accent">8,432</h3>
+<div class="mt-6 h-1 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[62%]"></div>
+</div>
+</div>
+<div class="stat-card">
+<div class="flex items-center justify-between mb-8">
+<div class="p-2 bg-slate-50 rounded-lg text-accent">
+<span class="material-symbols-outlined text-xl">health_metrics</span>
+</div>
+<span class="text-white text-xs font-bold bg-accent px-3 py-1 rounded-lg">Stable</span>
+</div>
+<p class="text-slate-400 text-[11px] font-bold uppercase tracking-wider mb-1">Inventory Health</p>
+<h3 class="text-3xl font-display font-bold text-accent">98.2%</h3>
+<div class="mt-6 h-1 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-emerald-400 w-[98%]"></div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+<div class="product-card group">
+<div class="h-56 bg-slate-50/50 relative flex items-center justify-center p-12 overflow-hidden border-b border-slate-100">
+<img alt="Black Silicone Bracelet" class="w-full h-full object-contain transform group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBd1-3AV6FTg-DfkRQhQUcP0NwHrwRPZtkjQga9SSTXJHm-fEkqOrcjmhGb3oGICZthDlQde0Bp4ti4OSXNRnxVMAT_4qQO71nCSRt780M-VfedBgjV1EXbcxry8VGDBNfB3hqsnRyyaoGDs8tHSjMghjP4HreJUSVTBj-rke76lhDtd5e0NR5bKx5O0JrFAqYESFYtk2V_dSIXwr5P0W6XgF89MxFJbIhkedG8m9BZ9ecj_VcCVEmzRp3J_p4OM8ZOdGPBVM86vzn"/>
+<div class="absolute top-4 right-4">
+<span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-600 text-[10px] font-bold uppercase tracking-widest">Active</span>
+</div>
+</div>
+<div class="p-6">
+<div class="mb-6">
+<h3 class="text-lg font-bold text-accent font-display">Black Silicone Bracelet</h3>
+<p class="text-slate-400 text-[10px] font-medium mt-1 uppercase">UID: ASC-8829-XQ</p>
+</div>
+<div class="grid grid-cols-2 gap-8 mb-8">
+<div>
+<p class="text-slate-400 text-[10px] uppercase font-bold tracking-wider mb-2">Battery</p>
+<div class="flex items-center gap-3">
+<div class="flex-1 h-1 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-emerald-400 w-[85%]"></div>
+</div>
+<span class="text-accent text-[11px] font-bold">85%</span>
+</div>
+</div>
+<div class="text-right">
+<p class="text-slate-400 text-[10px] uppercase font-bold tracking-wider mb-1">Total Scans</p>
+<p class="text-accent text-sm font-bold">1,204</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-600 text-[11px] font-bold hover:bg-slate-100 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">link</span> Profile
+                        </button>
+<button class="flex-1 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-600 text-[11px] font-bold hover:bg-slate-100 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">analytics</span> Stats
+                        </button>
+<button class="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-400 hover:text-red-500 transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-base">block</span>
+</button>
+</div>
+</div>
+</div>
+<div class="product-card group">
+<div class="h-56 bg-slate-50/50 relative flex items-center justify-center p-12 overflow-hidden border-b border-slate-100">
+<img alt="Premium Metal Card" class="w-full h-full object-contain transform group-hover:scale-105 transition-transform duration-500 drop-shadow-2xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5pTHT1RSfIuCmEDdY-FUIPbCta-4IJg2s5RYupKgEo8ssHzBL48qrpypy3NXrrQ7G9fqM9H3xdsGD8vPoL4B0iSpFBm7YZXky4FqrRExyQclP0-ytJ4VHWfegilcXDLJQOn6viKr7-gGpEi-9-cCJ2F-WpD9-M6XhDP92RF3YNi8Fezug4PIbWeIip6IdrSFfQadL5Bc5wOg5iO9psnng04jQjkshE4T_b-2XYD5kRx9OpFJiImfPNfQE4snK2V3HDfxGN3XZg0Vb"/>
+<div class="absolute top-4 right-4">
+<span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-600 text-[10px] font-bold uppercase tracking-widest">Active</span>
+</div>
+</div>
+<div class="p-6">
+<div class="mb-6">
+<h3 class="text-lg font-bold text-accent font-display">Premium Metal Card</h3>
+<p class="text-slate-400 text-[10px] font-medium mt-1 uppercase">UID: ASC-9941-MT</p>
+</div>
+<div class="grid grid-cols-2 gap-8 mb-8">
+<div>
+<p class="text-slate-400 text-[10px] uppercase font-bold tracking-wider mb-2">Connection</p>
+<p class="text-primary font-bold text-[10px] bg-accent px-2 py-1 rounded uppercase inline-block">Passive NFC</p>
+</div>
+<div class="text-right">
+<p class="text-slate-400 text-[10px] uppercase font-bold tracking-wider mb-1">Total Scans</p>
+<p class="text-accent text-sm font-bold">3,842</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-600 text-[11px] font-bold hover:bg-slate-100 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">link</span> Profile
+                        </button>
+<button class="flex-1 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-600 text-[11px] font-bold hover:bg-slate-100 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">analytics</span> Stats
+                        </button>
+<button class="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-400 hover:text-red-500 transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-base">block</span>
+</button>
+</div>
+</div>
+</div>
+<div class="product-card group border-slate-200">
+<div class="h-56 bg-slate-50/50 relative flex items-center justify-center p-12 overflow-hidden border-b border-slate-100">
+<div class="relative flex items-center justify-center">
+<img alt="Smart Sticker v2" class="size-24 object-contain grayscale opacity-30 transform group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3vqA_b8VPtkH27MXZLlb4NOqRdImcKi6BEl2FnMidWoZb3P9UWZn1VSwZ62R8ySLk_J8hEKem--VlqD--zSAEC_oa_WQL5utG9__y8I0VRh2KxCGlyaqItFT_Y-n50QHF9x6c0fkTBCKQwdy6B507HA5RC6hbxOvcbdVO4gjlAd-CkN3OVhN7GxoV93hy4_rhGTGoN60cTjL5shd50pO0EWtr-_hFiWR7FROpWNC_f_htnz5yqJ-TQOaZ1AwC-oKkm1yePL9P8pTp"/>
+<div class="absolute flex items-center justify-center">
+<div class="bg-white p-2 rounded-lg shadow-sm">
+<span class="material-symbols-outlined text-slate-400">inventory_2</span>
+</div>
+</div>
+</div>
+<div class="absolute top-4 right-4">
+<span class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-500 text-[10px] font-bold uppercase tracking-widest">Inactive</span>
+</div>
+</div>
+<div class="p-6">
+<div class="mb-6">
+<h3 class="text-lg font-bold text-slate-400 font-display">Smart Sticker v2</h3>
+<p class="text-slate-400 text-[10px] font-medium mt-1 uppercase">UID: ASC-1102-ST</p>
+</div>
+<div class="grid grid-cols-2 gap-8 mb-8">
+<div>
+<p class="text-slate-400 text-[10px] uppercase font-bold tracking-wider mb-2">Battery</p>
+<div class="flex items-center gap-3">
+<div class="flex-1 h-1 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-red-400 w-[12%]"></div>
+</div>
+<span class="text-red-500 text-[11px] font-bold">12%</span>
+</div>
+</div>
+<div class="text-right">
+<p class="text-slate-400 text-[10px] uppercase font-bold tracking-wider mb-1">Total Scans</p>
+<p class="text-slate-400 text-sm font-bold">512</p>
+</div>
+</div>
+<button class="w-full py-3 rounded-xl bg-primary text-accent text-xs font-bold primary-glow transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-base">bolt</span> Re-Activate Device
+                    </button>
+</div>
+</div>
+</div>
+<div class="relative rounded-[2.5rem] bg-accent p-12 overflow-hidden">
+<div class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/4 size-96 bg-primary/20 blur-[100px] rounded-full pointer-events-none"></div>
+<div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-12">
+<div class="flex-1">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 text-primary text-[10px] font-bold uppercase tracking-widest border border-white/10 mb-6">
+<span class="material-symbols-outlined text-sm">shopping_cart</span> ASCENT STORE
+                    </div>
+<h2 class="text-3xl font-display font-bold text-white mb-4">Scale Your Physical Ecosystem</h2>
+<p class="text-slate-400 text-base max-w-xl">
+                        Looking to expand your fleet? Order additional smart wearables, cards, and specialized NFC hardware directly from our verified store.
+                    </p>
+</div>
+<div class="flex flex-col sm:flex-row gap-4 shrink-0 w-full lg:w-auto">
+<button class="bg-primary text-accent px-10 py-4 rounded-2xl font-bold text-sm primary-glow transition-all flex items-center justify-center gap-3">
+                        Shop Store Catalog
+                        <span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+<button class="bg-white/5 border border-white/10 text-white px-10 py-4 rounded-2xl font-bold text-sm hover:bg-white/10 transition-all">
+                        Request Custom Order
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<footer class="mt-20 border-t border-slate-100 bg-white">
+<div class="max-w-[1440px] mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between text-slate-400 text-[11px] font-medium gap-4">
+<div class="flex items-center gap-6">
+<p>© 2024 ASCENT Technologies. All rights reserved.</p>
+<a class="hover:text-accent transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-accent transition-colors" href="#">Terms of Service</a>
+</div>
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-2">
+<div class="size-1.5 rounded-full bg-emerald-500"></div>
+<p>Cloud Status: Operational</p>
+</div>
+<p class="hidden sm:block">Firmware v2.4.12-Stable</p>
+</div>
+</div>
+</footer>
+
+</body></html>

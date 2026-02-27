@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ASCENT Analytics - SmartProfile Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00E5FF",
+                        "dark-slate": "#2D3E50",
+                        "background-light": "#F8FAFC",
+                        "border-color": "#E2E8F0",
+                    },
+                    fontFamily: {
+                        "sans": ["Inter", "sans-serif"],
+                        "outfit": ["Outfit", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.75rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: theme('colors.background-light');
+        }
+        .chart-gradient {
+            background: linear-gradient(180deg, rgba(0, 229, 255, 0.1) 0%, rgba(0, 229, 255, 0) 100%);
+        }
+        .nav-link {
+            @apply flex items-center gap-2 px-1 py-5 text-sm font-medium text-slate-500 hover:text-dark-slate border-b-2 border-transparent transition-all;
+        }
+        .nav-link-active {
+            @apply text-dark-slate border-primary font-bold;
+        }
+        .card-shadow {
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+        }
+    </style>
+</head>
+<body class="text-slate-900 min-h-screen flex flex-col">
+<nav class="sticky top-0 z-50 bg-white border-b border-border-color">
+<div class="max-w-[1440px] mx-auto px-4 md:px-8">
+<div class="flex items-center justify-between h-16">
+<div class="flex items-center gap-3 shrink-0">
+<div class="size-9 bg-primary rounded-lg flex items-center justify-center text-dark-slate">
+<span class="material-symbols-outlined font-bold">bolt</span>
+</div>
+<div class="flex flex-col">
+<span class="font-outfit font-bold text-dark-slate leading-tight text-lg">ASCENT</span>
+<span class="text-[10px] text-slate-400 font-bold tracking-widest uppercase">SmartProfile</span>
+</div>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="nav-link" href="#">
+<span class="material-symbols-outlined text-xl">person</span>
+                        Profile
+                    </a>
+<a class="nav-link" href="#">
+<span class="material-symbols-outlined text-xl">link</span>
+                        Links
+                    </a>
+<a class="nav-link nav-link-active" href="#">
+<span class="material-symbols-outlined text-xl">analytics</span>
+                        Analytics
+                    </a>
+<a class="nav-link" href="#">
+<span class="material-symbols-outlined text-xl">palette</span>
+                        Appearance
+                    </a>
+<a class="nav-link" href="#">
+<span class="material-symbols-outlined text-xl">nfc</span>
+                        NFC Products
+                    </a>
+<a class="nav-link" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+                        Settings
+                    </a>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-400 hover:text-dark-slate hover:bg-slate-50 rounded-full transition-colors">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+<div class="relative group hidden sm:block">
+<button class="flex items-center gap-1.5 px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-50 rounded-lg transition-all border border-transparent hover:border-slate-200">
+<span class="material-symbols-outlined text-lg">language</span>
+<span>EN</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+</div>
+<div class="h-8 w-px bg-border-color mx-1"></div>
+<div class="flex items-center gap-3 pl-2">
+<div class="text-right hidden sm:block">
+<p class="text-xs font-bold text-dark-slate leading-none">Alex Rivera</p>
+<p class="text-[10px] text-primary font-bold uppercase mt-0.5">Pro Plan</p>
+</div>
+<div class="size-9 rounded-full border border-primary p-0.5">
+<img alt="User" class="size-full rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1z5R71_pbRBqb_F-akxHfluJsmSqaBpluTC18n3zOmDQ6bivj0e1QJnM-_9Bd0egstOsl03LbAplAjTfxwqz5axjYaz6K-WyL6ahwOcazN4tuZW-4gKV4tnPRyVLaJXnvSaEuRdZ9UBfc6HtY_AimBSDkOrIWA5t8kViCLWMm3r0no3xsFSJ4Vv_-yzfE7gXZy30yDRoHp52DSahoDgcTn8uncG7PixRQsx7tsBEXXLFbfo3Bk8uD_-XszrZzb_vmYI9_bJn0AFfP"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</nav>
+<div class="flex-1 w-full flex flex-col">
+<div class="bg-white border-b border-border-color py-4">
+<div class="max-w-[1440px] mx-auto px-4 md:px-8 flex items-center justify-between">
+<h2 class="text-xl font-bold font-outfit text-dark-slate">Performance Dashboard</h2>
+<div class="flex items-center gap-3">
+<div class="flex items-center bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 gap-2 cursor-pointer hover:bg-slate-100 transition-colors">
+<span class="material-symbols-outlined text-slate-400 text-sm">calendar_today</span>
+<span class="text-xs font-semibold text-slate-600">Oct 1 - Oct 31, 2023</span>
+<span class="material-symbols-outlined text-slate-400 text-sm">expand_more</span>
+</div>
+<button class="bg-primary hover:brightness-105 text-dark-slate px-4 py-1.5 rounded-lg text-sm font-bold flex items-center gap-2 transition-all card-shadow">
+<span class="material-symbols-outlined text-lg">download</span>
+<span>Export CSV</span>
+</button>
+</div>
+</div>
+</div>
+<main class="max-w-[1440px] mx-auto w-full p-4 md:p-8 space-y-8 flex-1">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-white p-6 rounded-xl border border-border-color card-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary/10 rounded-lg text-primary">
+<span class="material-symbols-outlined">visibility</span>
+</div>
+<span class="text-emerald-500 text-xs font-bold flex items-center bg-emerald-50 px-2 py-1 rounded-full border border-emerald-100">
+<span class="material-symbols-outlined text-xs mr-0.5">trending_up</span>+12.5%
+                        </span>
+</div>
+<p class="text-slate-500 text-sm font-medium">Total Visits</p>
+<h3 class="text-3xl font-bold font-outfit text-dark-slate mt-1">12,482</h3>
+</div>
+<div class="bg-white p-6 rounded-xl border border-border-color card-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary/10 rounded-lg text-primary">
+<span class="material-symbols-outlined">person</span>
+</div>
+<span class="text-rose-500 text-xs font-bold flex items-center bg-rose-50 px-2 py-1 rounded-full border border-rose-100">
+<span class="material-symbols-outlined text-xs mr-0.5">trending_down</span>-2.1%
+                        </span>
+</div>
+<p class="text-slate-500 text-sm font-medium">Unique Visitors</p>
+<h3 class="text-3xl font-bold font-outfit text-dark-slate mt-1">8,291</h3>
+</div>
+<div class="bg-white p-6 rounded-xl border border-border-color card-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary/10 rounded-lg text-primary">
+<span class="material-symbols-outlined">ads_click</span>
+</div>
+<span class="text-emerald-500 text-xs font-bold flex items-center bg-emerald-50 px-2 py-1 rounded-full border border-emerald-100">
+<span class="material-symbols-outlined text-xs mr-0.5">trending_up</span>+4.3%
+                        </span>
+</div>
+<p class="text-slate-500 text-sm font-medium">Click Rate</p>
+<h3 class="text-3xl font-bold font-outfit text-dark-slate mt-1">24.8%</h3>
+</div>
+<div class="bg-white p-6 rounded-xl border border-border-color card-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary/10 rounded-lg text-primary">
+<span class="material-symbols-outlined">timer</span>
+</div>
+<span class="text-emerald-500 text-xs font-bold flex items-center bg-emerald-50 px-2 py-1 rounded-full border border-emerald-100">
+<span class="material-symbols-outlined text-xs mr-0.5">trending_up</span>+0.8%
+                        </span>
+</div>
+<p class="text-slate-500 text-sm font-medium">Avg. Time on Page</p>
+<h3 class="text-3xl font-bold font-outfit text-dark-slate mt-1">2m 14s</h3>
+</div>
+</div>
+<div class="bg-white border border-border-color rounded-xl overflow-hidden card-shadow">
+<div class="p-6 border-b border-border-color flex justify-between items-center">
+<div>
+<h3 class="text-lg font-bold font-outfit text-dark-slate">Visitors Over Time</h3>
+<p class="text-xs text-slate-400 font-medium">Monthly engagement metrics overview</p>
+</div>
+<div class="flex bg-slate-100 p-1 rounded-lg">
+<button class="px-4 py-1.5 text-xs font-bold rounded-md bg-white text-dark-slate shadow-sm">Daily</button>
+<button class="px-4 py-1.5 text-xs font-bold text-slate-500 hover:text-dark-slate">Weekly</button>
+<button class="px-4 py-1.5 text-xs font-bold text-slate-500 hover:text-dark-slate">Monthly</button>
+</div>
+</div>
+<div class="p-6">
+<div class="h-[340px] w-full relative">
+<div class="absolute inset-0 flex flex-col justify-between py-2">
+<div class="border-t border-slate-100 w-full"></div>
+<div class="border-t border-slate-100 w-full"></div>
+<div class="border-t border-slate-100 w-full"></div>
+<div class="border-t border-slate-100 w-full"></div>
+<div class="border-t border-slate-100 w-full"></div>
+</div>
+<svg class="absolute inset-0 w-full h-full overflow-visible" preserveAspectRatio="none" viewBox="0 0 1000 300">
+<defs>
+<linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#00E5FF" stop-opacity="0.15"></stop>
+<stop offset="100%" stop-color="#00E5FF" stop-opacity="0"></stop>
+</linearGradient>
+</defs>
+<path d="M0,250 L100,220 L200,260 L300,120 L400,150 L500,60 L600,90 L700,40 L800,110 L900,30 L1000,80 V300 H0 Z" fill="url(#chartFill)"></path>
+<path d="M0,250 L100,220 L200,260 L300,120 L400,150 L500,60 L600,90 L700,40 L800,110 L900,30 L1000,80" fill="none" stroke="#00E5FF" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path>
+<circle cx="500" cy="60" fill="#00E5FF" r="6" stroke="white" stroke-width="3"></circle>
+</svg>
+<div class="absolute -bottom-6 inset-x-0 flex justify-between text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+<span>01 Oct</span>
+<span>07 Oct</span>
+<span>14 Oct</span>
+<span>21 Oct</span>
+<span>28 Oct</span>
+<span>31 Oct</span>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2 bg-white border border-border-color rounded-xl overflow-hidden card-shadow">
+<div class="p-6 border-b border-border-color flex justify-between items-center">
+<h3 class="text-lg font-bold font-outfit text-dark-slate">Link Performance</h3>
+<button class="text-primary text-xs font-bold flex items-center gap-1 hover:underline">
+                            Full Report <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-slate-50">
+<tr class="text-slate-400 text-[10px] font-bold uppercase tracking-widest">
+<th class="px-6 py-4">Destination</th>
+<th class="px-6 py-4">Clicks</th>
+<th class="px-6 py-4">Conversion</th>
+<th class="px-6 py-4">Trend</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-lg bg-blue-50 flex items-center justify-center text-blue-500">
+<span class="material-symbols-outlined text-lg">public</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-dark-slate">LinkedIn Profile</p>
+<p class="text-[10px] text-slate-400">linkedin.com/in/ascent</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-outfit font-bold text-dark-slate">4,102</td>
+<td class="px-6 py-4 text-sm font-outfit font-bold text-dark-slate">12.4%</td>
+<td class="px-6 py-4">
+<div class="text-emerald-500 flex items-center text-xs font-bold">
+<span class="material-symbols-outlined text-sm mr-1">trending_up</span>+18%
+                                        </div>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-lg">browse_gallery</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-dark-slate">Portfolio Web</p>
+<p class="text-[10px] text-slate-400">ascent-pro.digital</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-outfit font-bold text-dark-slate">2,845</td>
+<td class="px-6 py-4 text-sm font-outfit font-bold text-dark-slate">8.2%</td>
+<td class="px-6 py-4">
+<div class="text-emerald-500 flex items-center text-xs font-bold">
+<span class="material-symbols-outlined text-sm mr-1">trending_up</span>+5%
+                                        </div>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-lg bg-purple-50 flex items-center justify-center text-purple-500">
+<span class="material-symbols-outlined text-lg">style</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-dark-slate">Digital V-Card</p>
+<p class="text-[10px] text-slate-400">vcard.io/p/asc-88</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-outfit font-bold text-dark-slate">1,920</td>
+<td class="px-6 py-4 text-sm font-outfit font-bold text-dark-slate">31.0%</td>
+<td class="px-6 py-4">
+<div class="text-rose-500 flex items-center text-xs font-bold">
+<span class="material-symbols-outlined text-sm mr-1">trending_down</span>-2%
+                                        </div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="bg-white border border-border-color rounded-xl p-6 card-shadow">
+<h3 class="text-lg font-bold font-outfit text-dark-slate mb-6">Traffic Sources</h3>
+<div class="flex flex-col items-center">
+<div class="relative size-44 mb-8">
+<svg class="rotate-[-90deg]" viewBox="0 0 100 100">
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#F1F5F9" stroke-width="12"></circle>
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#00E5FF" stroke-dasharray="251.2" stroke-dashoffset="62.8" stroke-linecap="round" stroke-width="12"></circle>
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#2D3E50" stroke-dasharray="251.2" stroke-dashoffset="188.4" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-3xl font-bold font-outfit text-dark-slate leading-none">75%</span>
+<span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider mt-1">Direct</span>
+</div>
+</div>
+<div class="w-full space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="size-2.5 rounded-full bg-primary"></span>
+<span class="text-sm font-medium text-slate-600">NFC Tap (Direct)</span>
+</div>
+<span class="text-sm font-bold font-outfit text-dark-slate">75%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="size-2.5 rounded-full bg-dark-slate"></span>
+<span class="text-sm font-medium text-slate-600">Social Media</span>
+</div>
+<span class="text-sm font-bold font-outfit text-dark-slate">15%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="size-2.5 rounded-full bg-slate-300"></span>
+<span class="text-sm font-medium text-slate-600">QR Scans</span>
+</div>
+<span class="text-sm font-bold font-outfit text-dark-slate">10%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 pb-8">
+<div class="bg-white border border-border-color rounded-xl p-6 card-shadow">
+<h3 class="text-lg font-bold font-outfit text-dark-slate mb-6">Device Breakdown</h3>
+<div class="space-y-6">
+<div class="space-y-2">
+<div class="flex justify-between text-sm">
+<div class="flex items-center gap-2 text-slate-600">
+<span class="material-symbols-outlined text-lg">smartphone</span>
+<span class="font-medium">Mobile Devices</span>
+</div>
+<span class="font-bold text-primary">82%</span>
+</div>
+<div class="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 82%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-sm">
+<div class="flex items-center gap-2 text-slate-600">
+<span class="material-symbols-outlined text-lg">laptop</span>
+<span class="font-medium">Desktop</span>
+</div>
+<span class="font-bold text-dark-slate">15%</span>
+</div>
+<div class="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-dark-slate rounded-full" style="width: 15%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-sm">
+<div class="flex items-center gap-2 text-slate-600">
+<span class="material-symbols-outlined text-lg">tablet_android</span>
+<span class="font-medium">Tablets</span>
+</div>
+<span class="font-bold text-dark-slate">3%</span>
+</div>
+<div class="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-slate-300 rounded-full" style="width: 3%"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white border border-border-color rounded-xl p-6 card-shadow">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-lg font-bold font-outfit text-dark-slate">Top Locations</h3>
+<div class="bg-slate-50 size-9 rounded-full flex items-center justify-center text-slate-400">
+<span class="material-symbols-outlined text-lg">public</span>
+</div>
+</div>
+<div class="space-y-5">
+<div class="flex items-center gap-4">
+<div class="size-8 rounded-full bg-slate-100 flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-slate-400 text-lg">flag</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between text-sm font-bold font-outfit mb-1.5">
+<span class="text-dark-slate">United States</span>
+<span class="text-primary">4,201</span>
+</div>
+<div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 65%"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="size-8 rounded-full bg-slate-100 flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-slate-400 text-lg">flag</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between text-sm font-bold font-outfit mb-1.5">
+<span class="text-dark-slate">United Kingdom</span>
+<span class="text-slate-500">2,110</span>
+</div>
+<div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-slate-300 rounded-full" style="width: 40%"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="size-8 rounded-full bg-slate-100 flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-slate-400 text-lg">flag</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between text-sm font-bold font-outfit mb-1.5">
+<span class="text-dark-slate">Germany</span>
+<span class="text-slate-500">1,450</span>
+</div>
+<div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-slate-300 rounded-full" style="width: 25%"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="size-8 rounded-full bg-slate-100 flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-slate-400 text-lg">flag</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between text-sm font-bold font-outfit mb-1.5">
+<span class="text-dark-slate">Canada</span>
+<span class="text-slate-500">920</span>
+</div>
+<div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-slate-300 rounded-full" style="width: 15%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="bg-white border-t border-border-color p-6 mt-auto">
+<div class="max-w-[1440px] mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="text-slate-400 text-xs font-medium">© 2023 ASCENT SmartProfile Pro. Professional NFC Analytics.</span>
+</div>
+<div class="flex items-center gap-8">
+<a class="text-xs font-bold text-slate-400 hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="text-xs font-bold text-slate-400 hover:text-primary transition-colors" href="#">Terms</a>
+<a class="text-xs font-bold text-slate-400 hover:text-primary transition-colors" href="#">Support</a>
+</div>
+</div>
+</footer>
+</div>
+
+</body></html>
